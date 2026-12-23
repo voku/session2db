@@ -16,7 +16,7 @@ jobs:
     timeout-minutes: 15
     services:
       mysql:
-        image: mysql:8.0@sha256:7dcddc01f13bab2f15cde676d44d01f61fc9f99fe7785e86196dfc07d358ae2b # 8.0.46 observed in green CI
+        image: mysql:8.4@sha256:40cbe63f35f4ebcf8261d4bf3eceabce8a7d0043fef38b36315206a0c91a60ea # 8.0.46 observed in green CI
         env:
           MYSQL_RANDOM_ROOT_PASSWORD: 'yes'
           MYSQL_DATABASE: mysql_test
