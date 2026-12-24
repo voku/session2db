@@ -12,7 +12,7 @@ permissions:
 jobs:
   mysql-integration:
     name: PHP 7.4 / MySQL 8.0
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     timeout-minutes: 15
     services:
       mysql:
@@ -81,7 +81,7 @@ jobs:
 
   legacy-syntax:
     name: PHP ${{ matrix.php }} syntax
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     timeout-minutes: 10
     strategy:
       fail-fast: false
