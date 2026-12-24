@@ -26,22 +26,6 @@ final class SimpleSessionNotStartedTest extends \PHPUnit\Framework\TestCase
      */
     public $session_id = 'test';
 
-    /**
-     * __construct
-     */
-    public function __construct()
-    {
-        parent::__construct();
-
-        $db = DB::getInstance(
-            \getenv('TEST_DB_HOST') ?: 'localhost',
-            \getenv('TEST_DB_USER') ?: 'root',
-            \getenv('TEST_DB_PASSWORD') ?: '',
-            'mysql_test'
-        );
-        $this->db = new DbWrapper4Session($db);
-    }
-
     public function testBasic()
     {
         $_SESSION['test'] = 123;
@@ -60,6 +44,7 @@ final class SimpleSessionNotStartedTest extends \PHPUnit\Framework\TestCase
     /**
      * @depends testBasic
      */
+    #[\PHPUnit\Framework\Attributes\Depends('testBasic')]
     public function testBasic2()
     {
         $data = $this->session2DB->read($this->session_id);
@@ -78,6 +63,7 @@ final class SimpleSessionNotStartedTest extends \PHPUnit\Framework\TestCase
     /**
      * @depends testBasic2
      */
+    #[\PHPUnit\Framework\Attributes\Depends('testBasic2')]
     public function testBasic3WithDbCheck()
     {
         $data = $this->session2DB->read($this->session_id);
@@ -94,6 +80,7 @@ final class SimpleSessionNotStartedTest extends \PHPUnit\Framework\TestCase
     /**
      * @depends testBasic3WithDbCheck
      */
+    #[\PHPUnit\Framework\Attributes\Depends('testBasic3WithDbCheck')]
     public function testDestroy()
     {
         $sessionsCount1 = $this->session2DB->get_active_sessions();
@@ -107,8 +94,17 @@ final class SimpleSessionNotStartedTest extends \PHPUnit\Framework\TestCase
     /**
      * @before
      */
+    #[\PHPUnit\Framework\Attributes\Before]
     public function initializeSessionFixture()
     {
+        $db = DB::getInstance(
+            \getenv('TEST_DB_HOST') ?: 'localhost',
+            \getenv('TEST_DB_USER') ?: 'root',
+            \getenv('TEST_DB_PASSWORD') ?: '',
+            'mysql_test'
+        );
+        $this->db = new DbWrapper4Session($db);
+
         $this->session2DB = new Session2DB(
             'teste21321_!!',
             3600,

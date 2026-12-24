@@ -26,22 +26,6 @@ final class SimpleSessionLockViaPhpTest extends \PHPUnit\Framework\TestCase
      */
     public $session_id = 'test';
 
-    /**
-     * __construct
-     */
-    public function __construct()
-    {
-        parent::__construct();
-
-        $db = DB::getInstance(
-            \getenv('TEST_DB_HOST') ?: 'localhost',
-            \getenv('TEST_DB_USER') ?: 'root',
-            \getenv('TEST_DB_PASSWORD') ?: '',
-            'mysql_test'
-        );
-        $this->db = new DbWrapper4Session($db);
-    }
-
     public function testBasic()
     {
         $_SESSION['test'] = 1234;
@@ -60,6 +44,7 @@ final class SimpleSessionLockViaPhpTest extends \PHPUnit\Framework\TestCase
     /**
      * @depends testBasic
      */
+    #[\PHPUnit\Framework\Attributes\Depends('testBasic')]
     public function testBasic2()
     {
         $data = $this->session2DB->read($this->session_id);
@@ -78,6 +63,7 @@ final class SimpleSessionLockViaPhpTest extends \PHPUnit\Framework\TestCase
     /**
      * @depends testBasic2
      */
+    #[\PHPUnit\Framework\Attributes\Depends('testBasic2')]
     public function testBasic3WithDbCheck()
     {
         $data = $this->session2DB->read($this->session_id);
@@ -94,6 +80,7 @@ final class SimpleSessionLockViaPhpTest extends \PHPUnit\Framework\TestCase
     /**
      * @depends testBasic3WithDbCheck
      */
+    #[\PHPUnit\Framework\Attributes\Depends('testBasic3WithDbCheck')]
     public function testFlashdata()
     {
         $this->session2DB->set_flashdata('test2', 'lall');
@@ -109,6 +96,7 @@ final class SimpleSessionLockViaPhpTest extends \PHPUnit\Framework\TestCase
     /**
      * @depends testFlashdata
      */
+    #[\PHPUnit\Framework\Attributes\Depends('testFlashdata')]
     public function testDestroy()
     {
         $sessionsCount1 = $this->session2DB->get_active_sessions();
@@ -123,6 +111,7 @@ final class SimpleSessionLockViaPhpTest extends \PHPUnit\Framework\TestCase
     /**
      * @depends testDestroy
      */
+    #[\PHPUnit\Framework\Attributes\Depends('testDestroy')]
     public function testClose()
     {
         $this->session2DB->read($this->session_id); // needed to set the session-id
@@ -138,8 +127,17 @@ final class SimpleSessionLockViaPhpTest extends \PHPUnit\Framework\TestCase
      *
      * @SuppressWarnings(PHPMD.Superglobals)
      */
+    #[\PHPUnit\Framework\Attributes\Before]
     public function initializeSessionFixture()
     {
+        $db = DB::getInstance(
+            \getenv('TEST_DB_HOST') ?: 'localhost',
+            \getenv('TEST_DB_USER') ?: 'root',
+            \getenv('TEST_DB_PASSWORD') ?: '',
+            'mysql_test'
+        );
+        $this->db = new DbWrapper4Session($db);
+
         $_SESSION = [];
 
         $this->session2DB = new Session2DB(
