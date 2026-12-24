@@ -62,6 +62,7 @@ final class SimpleSessionLockViaMySqlTest extends \PHPUnit\Framework\TestCase
     /**
      * @depends testGetSettings
      */
+    #[\PHPUnit\Framework\Attributes\Depends('testGetSettings')]
     public function testBasic()
     {
         $_SESSION['test'] = 123;
@@ -80,6 +81,7 @@ final class SimpleSessionLockViaMySqlTest extends \PHPUnit\Framework\TestCase
     /**
      * @depends testBasic
      */
+    #[\PHPUnit\Framework\Attributes\Depends('testBasic')]
     public function testBasic2()
     {
         $data = $this->session2DB->read($this->session_id);
@@ -98,6 +100,7 @@ final class SimpleSessionLockViaMySqlTest extends \PHPUnit\Framework\TestCase
     /**
      * @depends testBasic2
      */
+    #[\PHPUnit\Framework\Attributes\Depends('testBasic2')]
     public function testBasic3WithDbCheck()
     {
         $data = $this->session2DB->read($this->session_id);
@@ -114,6 +117,7 @@ final class SimpleSessionLockViaMySqlTest extends \PHPUnit\Framework\TestCase
     /**
      * @depends testBasic3WithDbCheck
      */
+    #[\PHPUnit\Framework\Attributes\Depends('testBasic3WithDbCheck')]
     public function testFlashdata()
     {
         $this->session2DB->set_flashdata('test2', 'lall');
@@ -129,6 +133,7 @@ final class SimpleSessionLockViaMySqlTest extends \PHPUnit\Framework\TestCase
     /**
      * @depends testFlashdata
      */
+    #[\PHPUnit\Framework\Attributes\Depends('testFlashdata')]
     public function testDestroy()
     {
         $sessionsCount1 = $this->session2DB->get_active_sessions();
@@ -143,6 +148,7 @@ final class SimpleSessionLockViaMySqlTest extends \PHPUnit\Framework\TestCase
     /**
      * @depends testDestroy
      */
+    #[\PHPUnit\Framework\Attributes\Depends('testDestroy')]
     public function testClose()
     {
         $this->session2DB->read($this->session_id); // needed to set the session-id

@@ -60,6 +60,7 @@ final class SimpleSessionLockViaExtraTableTest extends \PHPUnit\Framework\TestCa
     /**
      * @depends testBasic
      */
+    #[\PHPUnit\Framework\Attributes\Depends('testBasic')]
     public function testBasic2()
     {
         $data = $this->session2DB->read($this->session_id);
@@ -78,6 +79,7 @@ final class SimpleSessionLockViaExtraTableTest extends \PHPUnit\Framework\TestCa
     /**
      * @depends testBasic2
      */
+    #[\PHPUnit\Framework\Attributes\Depends('testBasic2')]
     public function testBasic3WithDbCheck()
     {
         $data = $this->session2DB->read($this->session_id);
@@ -94,6 +96,7 @@ final class SimpleSessionLockViaExtraTableTest extends \PHPUnit\Framework\TestCa
     /**
      * @depends testBasic3WithDbCheck
      */
+    #[\PHPUnit\Framework\Attributes\Depends('testBasic3WithDbCheck')]
     public function testFlashdata()
     {
         $this->session2DB->set_flashdata('test2', 'lall');
@@ -109,6 +112,7 @@ final class SimpleSessionLockViaExtraTableTest extends \PHPUnit\Framework\TestCa
     /**
      * @depends testFlashdata
      */
+    #[\PHPUnit\Framework\Attributes\Depends('testFlashdata')]
     public function testDestroy()
     {
         $sessionsCount1 = $this->session2DB->get_active_sessions();
@@ -123,6 +127,7 @@ final class SimpleSessionLockViaExtraTableTest extends \PHPUnit\Framework\TestCa
     /**
      * @depends testDestroy
      */
+    #[\PHPUnit\Framework\Attributes\Depends('testDestroy')]
     public function testClose()
     {
         $this->session2DB->read($this->session_id); // needed to set the session-id

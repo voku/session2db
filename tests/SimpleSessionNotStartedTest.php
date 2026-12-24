@@ -60,6 +60,7 @@ final class SimpleSessionNotStartedTest extends \PHPUnit\Framework\TestCase
     /**
      * @depends testBasic
      */
+    #[\PHPUnit\Framework\Attributes\Depends('testBasic')]
     public function testBasic2()
     {
         $data = $this->session2DB->read($this->session_id);
@@ -78,6 +79,7 @@ final class SimpleSessionNotStartedTest extends \PHPUnit\Framework\TestCase
     /**
      * @depends testBasic2
      */
+    #[\PHPUnit\Framework\Attributes\Depends('testBasic2')]
     public function testBasic3WithDbCheck()
     {
         $data = $this->session2DB->read($this->session_id);
@@ -94,6 +96,7 @@ final class SimpleSessionNotStartedTest extends \PHPUnit\Framework\TestCase
     /**
      * @depends testBasic3WithDbCheck
      */
+    #[\PHPUnit\Framework\Attributes\Depends('testBasic3WithDbCheck')]
     public function testDestroy()
     {
         $sessionsCount1 = $this->session2DB->get_active_sessions();

@@ -11,9 +11,13 @@ permissions:
 
 jobs:
   mysql-integration:
-    name: PHP 7.4 / MySQL 8.0
+    name: PHP ${{ matrix.php }} / MySQL
     runs-on: ubuntu-26.04
     timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        php: ['7.4', '8.5']
     services:
       mysql:
         image: mysql:26.10@sha256:fc2e8fbc84d4faa389a761fa6033df1b4a40b21b4dc50b69eb5c2a8b0ac8adc3 # 8.0.46 observed in green CI
@@ -43,7 +47,7 @@ jobs:
       - name: Set up PHP
         uses: shivammathur/setup-php@c91f2a269170e088f7ac26baf75b2ed61772ce8a # 2.41.0
         with:
-          php-version: '7.4'
+          php-version: ${{ matrix.php }}
           # The legacy suite asserts these PHP session INI settings.
           ini-values: session.gc_probability=1, session.gc_divisor=1000
           extensions: mysqli
