@@ -27,22 +27,6 @@ final class SimpleSessionLockViaMySqlTest extends \PHPUnit\Framework\TestCase
      */
     public $session_id = 'test';
 
-    /**
-     * __construct
-     */
-    public function __construct()
-    {
-        parent::__construct();
-
-        $db = DB::getInstance(
-            \getenv('TEST_DB_HOST') ?: 'localhost',
-            \getenv('TEST_DB_USER') ?: 'root',
-            \getenv('TEST_DB_PASSWORD') ?: '',
-            'mysql_test'
-        );
-        $this->db = new DbWrapper4Session($db);
-    }
-
     public function testGetSettings()
     {
         $settings = $this->session2DB->get_settings();
@@ -169,8 +153,17 @@ final class SimpleSessionLockViaMySqlTest extends \PHPUnit\Framework\TestCase
      *
      * @SuppressWarnings(PHPMD.Superglobals)
      */
+    #[\PHPUnit\Framework\Attributes\Before]
     public function initializeSessionFixture()
     {
+        $db = DB::getInstance(
+            \getenv('TEST_DB_HOST') ?: 'localhost',
+            \getenv('TEST_DB_USER') ?: 'root',
+            \getenv('TEST_DB_PASSWORD') ?: '',
+            'mysql_test'
+        );
+        $this->db = new DbWrapper4Session($db);
+
         $_SESSION = [];
 
         $this->session2DB = new Session2DB(
