@@ -31,7 +31,8 @@ final class SimpleSessionLockViaMySqlTest extends \PHPUnit\Framework\TestCase
     {
         $settings = $this->session2DB->get_settings();
 
-        if (Bootup::is_php('7.2')) { // TODO?
+        // PHP >= 7.2 refuses to change session settings once output was sent, and PHPUnit 9 already printed something here.
+        if (Bootup::is_php('7.2') && \headers_sent()) {
             static::assertSame('1440 seconds (24 minutes)', $settings['session.gc_maxlifetime']);
         } else {
             static::assertSame('3600 seconds (60 minutes)', $settings['session.gc_maxlifetime']);
